@@ -1,32 +1,719 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-zcode-design>
   <head>
-    <meta charset="UTF-8" />
-    <!-- Вид оформления до первого кадра (шаг 12В, F21): класс ставится на <html>
-         до стилей, чтобы страница не мигала чужой темой. Скрипт автономный и
-         дублирует app/src/theme.ts; в хранилище пусто — «Небо» (решение Игоря
-         13.12.2026). -->
-    <script>
-      (function () {
-        var v = null;
-        try { v = localStorage.getItem('hardyhere.view'); } catch (e) { /* приватный режим */ }
-        if (v !== 'sky' && v !== 'contrast' && v !== 'paper') v = 'sky';
-        document.documentElement.classList.add('hh-view-' + v);
-      })();
-    </script>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <!-- Цвет системной строки браузера — из палитры фирмы (шаг 9А) -->
-    <meta name="theme-color" content="#f4f9f5" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#102718" media="(prefers-color-scheme: dark)" />
-    <!-- Значок вкладки — из иконки Игоря (шаг 9А); пути относительные: сборка
-         работает и в корне сайта, и на пути вида /имя-репозитория/ -->
-    <link rel="icon" type="image/png" href="./icons/icon-192.png" />
-    <link rel="apple-touch-icon" href="./icons/icon-192.png" />
-    <title>Hardy Here</title>
-    <script type="module" crossorigin src="./assets/index-NhNORKS8.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-Bgg2jD8V.css">
-  <link rel="manifest" href="./manifest.webmanifest"></head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Hardy Here — what’s hardy in your garden?</title>
+    <meta
+      name="description"
+      content="Enter your ZIP code and see which plants and varieties suit your climate — zones, frost dates and university lists, with a source under every fact."
+    />
+    <link rel="canonical" href="https://elatroniks-sudo.github.io/hardy-here-site/" />
+    <link rel="alternate" hreflang="en" href="https://elatroniks-sudo.github.io/hardy-here-site/" />
+    <link rel="alternate" hreflang="es" href="https://elatroniks-sudo.github.io/hardy-here-site/es/" />
+    <link rel="alternate" hreflang="ru" href="https://elatroniks-sudo.github.io/hardy-here-site/ru/" />
+    <link rel="alternate" hreflang="x-default" href="https://elatroniks-sudo.github.io/hardy-here-site/" />
+    <meta name="theme-color" content="#edf4fa" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0a1d14" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="Hardy Here — what’s hardy in your garden?" />
+    <meta
+      property="og:description"
+      content="Enter your ZIP code and see which plants and varieties suit your climate, with a source under every fact."
+    />
+    <meta property="og:url" content="https://elatroniks-sudo.github.io/hardy-here-site/" />
+    <meta property="og:image" content="https://elatroniks-sudo.github.io/hardy-here-site/brand/banner.webp" />
+    <meta property="og:image:width" content="1344" />
+    <meta property="og:image:height" content="756" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/webp" href="brand/app-icon-192.webp" />
+    <style>
+      :root {
+        --bg-light: url("brand/background-light.webp");
+        --bg-dark: url("brand/background-dark.webp");
+      }
+    </style>
+    <style data-hh="landing">
+      :root {
+        color-scheme: light dark;
+        --paper: #edf4fa;
+        --panel: rgba(251, 253, 255, 0.88);
+        --text: #122619;
+        --muted: #3e5949;
+        --brand: #175239;
+        --green: #1c5a3c;
+        --on-green: #ffffff;
+        --border: rgba(23, 82, 57, 0.3);
+        --soft-green: #e7f0e9;
+        --bg-tint: linear-gradient(180deg, rgba(122, 170, 214, 0.44), rgba(186, 214, 236, 0.24) 45%, rgba(255, 243, 224, 0.14));
+        --shadow: 0 10px 24px rgba(21, 56, 40, 0.14);
+        --sheen: rgba(255, 255, 255, 0.8);
+        --focus-w: 2px;
+        --radius-lg: 18px;
+        --radius-md: 12px;
+        --radius-pill: 999px;
+        --text-body: 17px;
+        --text-lead: 19px;
+        --text-button: 18px;
+        --text-h3: 20px;
+        --text-h2: 25px;
+        --text-h1: clamp(31px, 8vw, 44px);
+        --font: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --paper: #0a1d14;
+          --panel: rgba(7, 22, 15, 0.9);
+          --text: #dceadf;
+          --muted: #a9c6b2;
+          --brand: #86cfa4;
+          --green: #2c674d;
+          --border: rgba(134, 207, 164, 0.28);
+          --soft-green: #163423;
+          --bg-tint: linear-gradient(180deg, rgba(30, 66, 100, 0.46), rgba(10, 30, 22, 0.3) 55%, rgba(4, 14, 10, 0.4));
+          --shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+          --sheen: rgba(255, 255, 255, 0.08);
+        }
+      }
+
+      @media (prefers-reduced-transparency: reduce) {
+        :root {
+          --panel: #fbfdff;
+        }
+      }
+
+      @media (prefers-reduced-transparency: reduce) and (prefers-color-scheme: dark) {
+        :root {
+          --panel: #07160f;
+        }
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        -webkit-text-size-adjust: 100%;
+      }
+
+      body {
+        margin: 0;
+        background-color: var(--paper);
+        color: var(--text);
+        font: var(--text-body)/1.55 var(--font);
+        overflow-wrap: break-word;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        background-image: var(--bg-tint), var(--bg-light);
+        background-size: cover, 500px auto;
+        background-position: center top;
+        background-repeat: no-repeat, repeat;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        body::before {
+          background-image: var(--bg-tint), var(--bg-dark);
+        }
+      }
+
+      :focus-visible {
+        outline: var(--focus-w) solid var(--brand);
+        outline-offset: 3px;
+      }
+
+      h1,
+      h2,
+      h3 {
+        margin: 0;
+        color: var(--text);
+        font-weight: 700;
+        text-wrap: balance;
+      }
+
+      h1 {
+        font-size: var(--text-h1);
+        line-height: 1.12;
+        letter-spacing: -0.02em;
+      }
+
+      h2 {
+        font-size: var(--text-h2);
+        line-height: 1.2;
+        letter-spacing: -0.01em;
+      }
+
+      h3 {
+        font-size: var(--text-h3);
+        line-height: 1.25;
+        letter-spacing: -0.01em;
+      }
+
+      p {
+        margin: 0;
+      }
+
+      .wrap {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding-inline: 16px;
+      }
+
+      .top {
+        padding-block: 12px 4px;
+      }
+
+      .bar {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        min-height: 56px;
+        padding: 4px 20px 4px 4px;
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-pill);
+        box-shadow: inset 0 1px 0 var(--sheen), var(--shadow);
+        color: var(--brand);
+        font-size: var(--text-h3);
+        font-weight: 700;
+        letter-spacing: -0.01em;
+        text-decoration: none;
+      }
+
+      .bar img {
+        display: block;
+        width: 44px;
+        height: 44px;
+      }
+
+      .skip {
+        position: absolute;
+        left: -999px;
+        top: 8px;
+        z-index: 1;
+        min-height: 44px;
+        padding: 12px 16px;
+        border-radius: var(--radius-md);
+        background: var(--panel);
+        color: var(--brand);
+        font-weight: 600;
+      }
+
+      .skip:focus {
+        left: 8px;
+      }
+
+      main > * + * {
+        margin-top: 20px;
+      }
+
+      .card {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        box-shadow: inset 0 1px 0 var(--sheen), var(--shadow);
+        overflow: hidden;
+      }
+
+      .card-body {
+        padding: 24px 20px;
+      }
+
+      .banner {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+
+      .lead {
+        margin-top: 16px;
+        max-width: 60ch;
+        font-size: var(--text-lead);
+        line-height: 1.5;
+      }
+
+      .steps {
+        list-style: none;
+        margin: 24px 0 0;
+        padding: 0;
+        display: grid;
+        gap: 20px;
+        counter-reset: step;
+      }
+
+      .steps li {
+        counter-increment: step;
+      }
+
+      .steps h3 {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        min-height: 40px;
+      }
+
+      .steps h3::before {
+        content: counter(step);
+        flex: 0 0 40px;
+        width: 40px;
+        height: 40px;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-pill);
+        display: grid;
+        place-items: center;
+        background: var(--soft-green);
+        color: var(--brand);
+        font-size: var(--text-h3);
+        font-weight: 700;
+      }
+
+      .steps p {
+        margin-top: 8px;
+        color: var(--muted);
+      }
+
+      .shots {
+        list-style: none;
+        margin: 24px -20px 0;
+        padding: 4px 20px 20px;
+        display: grid;
+        grid-auto-flow: column;
+        grid-auto-columns: min(66vw, 300px);
+        gap: 16px;
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        scroll-snap-type: x proximity;
+        scrollbar-width: thin;
+      }
+
+      .shots li {
+        scroll-snap-align: start;
+      }
+
+      .shots figure {
+        margin: 0;
+      }
+
+      .shots img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        background: var(--paper);
+        box-shadow: var(--shadow);
+      }
+
+      .shots figcaption {
+        margin-top: 12px;
+        color: var(--muted);
+      }
+
+      .facts {
+        margin: 16px 0 0;
+      }
+
+      .facts > div {
+        padding-block: 12px;
+        border-top: 1px solid var(--border);
+      }
+
+      .facts > div:first-child {
+        border-top: 0;
+      }
+
+      .facts dt {
+        color: var(--text);
+        font-weight: 600;
+      }
+
+      .facts dd {
+        margin: 4px 0 0;
+        color: var(--muted);
+      }
+
+      .after {
+        margin-top: 16px;
+      }
+
+      .card-figure {
+        margin: 0;
+        padding: 0 20px 20px;
+      }
+
+      .card-figure img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        box-shadow: var(--shadow);
+      }
+
+      .duo {
+        display: grid;
+        gap: 20px;
+      }
+
+      .duo p + p {
+        margin-top: 16px;
+      }
+
+      .buttons {
+        display: grid;
+        gap: 12px;
+        margin-top: 20px;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 56px;
+        padding: 0 24px;
+        border: 1px solid var(--green);
+        border-radius: var(--radius-md);
+        font-size: var(--text-button);
+        font-weight: 600;
+        letter-spacing: 0.02em;
+        text-decoration: none;
+        transition: transform 0.15s ease-out;
+      }
+
+      .btn:hover {
+        transform: translateY(-1px);
+      }
+
+      .btn:active {
+        transform: translateY(1px);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .btn {
+          transition: none;
+        }
+
+        .btn:hover {
+          transform: none;
+        }
+      }
+
+      .btn-primary {
+        background: var(--green);
+        color: var(--on-green);
+      }
+
+      .btn-secondary {
+        background: var(--soft-green);
+        color: var(--brand);
+      }
+
+      .note {
+        margin-top: 16px;
+        color: var(--muted);
+      }
+
+      .chips {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .chips a,
+      .chips span {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        padding: 0 16px;
+        border-radius: var(--radius-md);
+      }
+
+      .chips a {
+        background: var(--soft-green);
+        color: var(--brand);
+        font-weight: 600;
+        text-decoration: none;
+      }
+
+      .chips span {
+        border: 1px solid var(--border);
+        color: var(--muted);
+      }
+
+      .textlink {
+        display: inline-block;
+        margin-block: -12px;
+        padding-block: 12px;
+        color: var(--brand);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+
+      .footer p + p {
+        margin-top: 8px;
+      }
+
+      .footer .chips + p {
+        margin-top: 12px;
+      }
+
+      .disclaimer,
+      .copyright {
+        color: var(--muted);
+      }
+
+      .bottom-space {
+        height: 24px;
+      }
+
+      @media (min-width: 720px) {
+        .wrap {
+          padding-inline: 32px;
+        }
+
+        .card-body {
+          padding: 40px;
+        }
+
+        .shots {
+          margin: 32px 0 0;
+          padding: 4px 0 0;
+        }
+      }
+
+      @media (min-width: 820px) {
+        .steps {
+          grid-template-columns: repeat(3, 1fr);
+          gap: 32px;
+        }
+
+        .shots {
+          grid-auto-flow: row;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 32px;
+          overflow: visible;
+        }
+
+        .split {
+          display: grid;
+          grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+          align-items: center;
+        }
+
+        .card-figure {
+          padding: 40px 40px 40px 0;
+        }
+
+        .duo {
+          grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+          gap: 20px;
+        }
+      }
+    </style>
+  </head>
   <body>
-    <div id="root"></div>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="wrap top">
+      <a class="bar" href="./" aria-label="Hardy Here — back to top">
+        <img src="brand/sign-cutout.png" width="44" height="44" alt="" />
+        <span>Hardy Here</span>
+      </a>
+    </header>
+
+    <main id="main" class="wrap">
+      <section class="card" aria-labelledby="hello-title">
+        <img
+          class="banner"
+          src="brand/banner.webp"
+          width="1344"
+          height="756"
+          alt="Hardy Here: a drop of water with a seedling inside"
+          fetchpriority="high"
+        />
+        <div class="card-body">
+          <h1 id="hello-title">What’s hardy in your garden?</h1>
+          <p class="lead">
+            Hardy Here helps new gardeners in the US pick plants and varieties that fit their ZIP code and
+            climate, with the source and date under every fact.
+          </p>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="steps-title">
+        <div class="card-body">
+          <h2 id="steps-title">Three steps</h2>
+          <ol class="steps">
+            <li>
+              <h3>Enter your ZIP code</h3>
+              <p>Five digits, or one tap on “Use my location”. Your exact location is never stored.</p>
+            </li>
+            <li>
+              <h3>See your place</h3>
+              <p>
+                Your USDA hardiness zone, the typical dates of the last spring frost and the first fall
+                frost, and the length of the frost-free season.
+              </p>
+            </li>
+            <li>
+              <h3>Check a variety or plant</h3>
+              <p>Type the name from a seed packet or a plant label and see whether it fits your place, and why.</p>
+            </li>
+          </ol>
+          <ul class="shots" tabindex="0" role="region" aria-label="App screens for the three steps; scroll sideways">
+            <li>
+              <figure>
+                <picture>
+                  <source media="(prefers-color-scheme: dark)" srcset="shots/entry-en-dark.webp" />
+                  <img
+                    src="shots/entry-en-light.webp"
+                    width="560"
+                    height="874"
+                    alt="App screen “Where is your garden?” with a ZIP code field and two buttons."
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </picture>
+                <figcaption>1. Entering a ZIP code</figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure>
+                <picture>
+                  <source media="(prefers-color-scheme: dark)" srcset="shots/place-en-dark.webp" />
+                  <img
+                    src="shots/place-en-light.webp"
+                    width="560"
+                    height="874"
+                    alt="Screen “Your place” for ZIP 75201: a scale of zones from 1 to 13 with a pointer at 8b."
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </picture>
+                <figcaption>2. Your place: zone 8b for ZIP 75201</figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure>
+                <picture>
+                  <source media="(prefers-color-scheme: dark)" srcset="shots/crops-en-dark.webp" />
+                  <img
+                    src="shots/crops-en-light.webp"
+                    width="560"
+                    height="874"
+                    alt="Screen “Vegetables and herbs”: a list of crops with the number of varieties for each."
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </picture>
+                <figcaption>3. Choosing a crop to check its varieties</figcaption>
+              </figure>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="card split" aria-labelledby="sources-title">
+        <div class="card-body">
+          <h2 id="sources-title">A source under every fact</h2>
+          <p class="after">
+            Every fact in Hardy Here has a source and a date, so you can check where it comes from.
+          </p>
+          <dl class="facts">
+            <div>
+              <dt>Hardiness zones</dt>
+              <dd>USDA Plant Hardiness Zone Map 2023, prepared by the PRISM Group at Oregon State University.</dd>
+            </div>
+            <div>
+              <dt>Frost dates and season length</dt>
+              <dd>NOAA 1991–2020 climate normals, by weather station.</dd>
+            </div>
+            <div>
+              <dt>Likely soil</dt>
+              <dd>USDA NRCS soil survey data (SSURGO).</dd>
+            </div>
+            <div>
+              <dt>Variety lists</dt>
+              <dd>
+                University extension services, in the states where they publish them, and All-America
+                Selections trial winners.
+              </dd>
+            </div>
+          </dl>
+          <p class="after">
+            When there is not enough reliable data, the app says so honestly instead of guessing. Naming
+            an agency or a university does not mean it endorses this app.
+          </p>
+        </div>
+        <figure class="card-figure">
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="shots/sources-en-dark.webp" />
+            <img
+              src="shots/sources-en-light.webp"
+              width="560"
+              height="459"
+              alt="App sheet “Why we show sources” explaining that every fact has a source and a date."
+              loading="lazy"
+              decoding="async"
+            />
+          </picture>
+        </figure>
+      </section>
+
+      <div class="duo">
+        <section class="card" aria-labelledby="free-title">
+          <div class="card-body">
+            <h2 id="free-title">Three plants free</h2>
+            <p class="after">
+              Keep up to three varieties or plants in “My plants” at no cost. More spots and optional
+              support are available for Telegram Stars.
+            </p>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="open-title">
+          <div class="card-body">
+            <h2 id="open-title">Open Hardy Here</h2>
+            <div class="buttons">
+              <a class="btn btn-primary" href="https://t.me/HardyHere_bot">Open in Telegram</a>
+              <a class="btn btn-secondary" href="app/">Open in browser</a>
+            </div>
+            <p class="note">
+              In the browser, no account is needed, and the app can be added to your home screen. In
+              Telegram, press Start and then the app button under the chat.
+            </p>
+          </div>
+        </section>
+      </div>
+
+      <footer class="card footer">
+        <div class="card-body">
+          <ul class="chips" aria-label="Language">
+            <li><span aria-current="page">English</span></li>
+            <li><a href="es/" hreflang="es" lang="es">Español</a></li>
+            <li><a href="ru/" hreflang="ru" lang="ru">Русский</a></li>
+          </ul>
+          <p><a class="textlink" href="app/?legal=privacy&amp;lang=en">Privacy policy</a></p>
+          <p class="disclaimer">
+            Hardy Here shares climate information from public sources. Zones and dates are a guide:
+            results depend on your site, soil and care.
+          </p>
+          <p class="copyright">© 2026 Hardy Here</p>
+        </div>
+      </footer>
+      <div class="bottom-space" aria-hidden="true"></div>
+    </main>
   </body>
 </html>

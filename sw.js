@@ -1,1 +1,29 @@
-if(!self.define){let e,n={};const i=(i,s)=>(i=new URL(i+".js",s).href,n[i]||new Promise(n=>{if("document"in self){const e=document.createElement("script");e.src=i,e.onload=n,document.head.appendChild(e)}else e=i,importScripts(i),n()}).then(()=>{let e=n[i];if(!e)throw new Error(`Module ${i} didn’t register its module`);return e}));self.define=(s,r)=>{const d=e||("document"in self?document.currentScript.src:"")||location.href;if(n[d])return;let a={};const o=e=>i(e,d),c={module:{uri:d},exports:a,require:o};n[d]=Promise.all(s.map(e=>c[e]||o(e))).then(e=>(r(...e),a))}}define(["./workbox-e4022e15"],function(e){"use strict";self.skipWaiting(),e.clientsClaim(),e.precacheAndRoute([{url:"index.html",revision:"2062200ce73ad72ab6a7c6c7ad7c2564"},{url:"icons/icon-maskable-512.webp",revision:"bb09d5dab4cf938835d60253408fd957"},{url:"icons/icon-512.webp",revision:"e1163d92ed835ca24c30351482407d96"},{url:"icons/icon-192.png",revision:"416494a0988b298ce32d0b752a92d5f7"},{url:"brand/sign-cutout.png",revision:"3ef66d3b03de38f695fd9ae91a3d117e"},{url:"brand/sign-256.png",revision:"1b63da62e473566495a5f6c2bcdaba43"},{url:"brand/banner.webp",revision:"919ff844eb1a9cf7d95d6e10ab814f64"},{url:"brand/background-light.webp",revision:"9a940933450bcfed99bc0bc1603bba33"},{url:"brand/background-dark.webp",revision:"f6930de3779fc82d62708bcf3248e6d8"},{url:"brand/app-icon-maskable-512.webp",revision:"bb09d5dab4cf938835d60253408fd957"},{url:"brand/app-icon-512.webp",revision:"e1163d92ed835ca24c30351482407d96"},{url:"brand/app-icon-192.webp",revision:"46a29044de32bc2b03115ee442aec82e"},{url:"assets/workbox-window.prod.es5-BBnX5xw4.js",revision:null},{url:"assets/sections-BHkQ48yO.js",revision:null},{url:"assets/panel-6VczskaM.js",revision:null},{url:"assets/index-NhNORKS8.js",revision:null},{url:"assets/index-Bgg2jD8V.css",revision:null},{url:"icons/icon-192.png",revision:"416494a0988b298ce32d0b752a92d5f7"},{url:"icons/icon-512.webp",revision:"e1163d92ed835ca24c30351482407d96"},{url:"icons/icon-maskable-512.webp",revision:"bb09d5dab4cf938835d60253408fd957"},{url:"manifest.webmanifest",revision:"f04bdb66476e3e9aa2fd773d5319f25b"}],{}),e.cleanupOutdatedCaches(),e.registerRoute(new e.NavigationRoute(e.createHandlerBoundToURL("index.html"))),e.registerRoute(/state-[a-z]{2}\.json$/,new e.NetworkFirst({cacheName:"hardyhere-state",plugins:[new e.ExpirationPlugin({maxEntries:64,maxAgeSeconds:2592e3})]}),"GET"),e.registerRoute(/culture\.csv$/,new e.NetworkFirst({cacheName:"hardyhere-data",plugins:[new e.ExpirationPlugin({maxEntries:4,maxAgeSeconds:2592e3})]}),"GET")});
+// Hardy Here: the app moved from the root of the site to /app/.
+// This file sits where the old service worker of the app lived, so a browser
+// that still has that old worker fetches this file as its update. It removes
+// only the old caches of this app and the old registration, then reloads the
+// page, so the visitor sees the landing page instead of the cached old app.
+// No page registers this file, and it handles no requests.
+self.addEventListener('install', () => {
+  self.skipWaiting();
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    (async () => {
+      const scope = self.registration.scope;
+      for (const key of await caches.keys()) {
+        if (key.includes(scope) || key.startsWith('hardyhere-')) {
+          await caches.delete(key);
+        }
+      }
+      await self.registration.unregister();
+      const windows = await self.clients.matchAll({ type: 'window' });
+      for (const client of windows) {
+        if (typeof client.navigate === 'function') {
+          client.navigate(client.url).catch(() => {});
+        }
+      }
+    })(),
+  );
+});

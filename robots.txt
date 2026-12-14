@@ -1,3 +1,5 @@
-# Test build — keep search engines out until launch.
+# Hardy Here. The landing page is open to search engines; the app in /app/
+# stays out until the beta launch (project plan, step 43).
 User-agent: *
-Disallow: /
+Allow: /
+Disallow: /app/
