@@ -14,7 +14,7 @@
     <link rel="alternate" hreflang="es" href="https://elatroniks-sudo.github.io/hardy-here-site/es/" />
     <link rel="alternate" hreflang="ru" href="https://elatroniks-sudo.github.io/hardy-here-site/ru/" />
     <link rel="alternate" hreflang="x-default" href="https://elatroniks-sudo.github.io/hardy-here-site/" />
-    <meta name="theme-color" content="#f4f9f5" />
+    <meta name="theme-color" content="#f5f6ee" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Hardy Here" />
     <meta property="og:locale" content="en_US" />
@@ -35,7 +35,7 @@
     <style>
       :root {
         color-scheme: light;
-        --hh-paper: #f4f9f5;
+        --hh-paper: #f5f6ee;
         --hh-paper-blue: #edf4fa;
         --hh-panel: rgba(255, 255, 255, 0.88);
         --hh-panel-strong: rgba(255, 255, 255, 0.96);
@@ -81,11 +81,11 @@
         inset: 0;
         z-index: 0;
         pointer-events: none;
-        background-image: linear-gradient(180deg, rgba(237, 244, 250, 0.76), rgba(244, 249, 245, 0.88) 48%, rgba(255, 243, 224, 0.48)), url("assets/brand/background-light.webp");
-        background-size: auto, 500px auto;
+        background-image: url("assets/brand/background-light.webp");
+        background-size: 500px auto;
         background-position: center top;
-        background-repeat: no-repeat, repeat;
-        opacity: 0.62;
+        background-repeat: repeat;
+        opacity: 0.22;
       }
 
       body > * {
@@ -398,9 +398,9 @@
 
       .hh-phone-stack {
         position: relative;
-        width: min(76vw, 282px);
+        width: min(70vw, 264px);
         margin-inline: auto;
-        aspect-ratio: 560 / 874;
+        aspect-ratio: 9 / 20;
         transform-style: preserve-3d;
       }
 
@@ -799,13 +799,6 @@
           min-height: 610px;
         }
 
-        .hh-glass-note {
-          position: absolute;
-          right: 0;
-          bottom: 20px;
-          margin: 0;
-        }
-
         .hh-section {
           padding-block: 32px;
         }
@@ -984,8 +977,8 @@
                 <div class="hh-phone-screen">
                   <img
                     src="assets/shots/entry-en-light.webp"
-                    width="560"
-                    height="874"
+                    width="500"
+                    height="1091"
                     alt="Hardy Here home screen with a ZIP code field and garden section buttons"
                     fetchpriority="high"
                     decoding="async"
@@ -1078,7 +1071,7 @@
             <img
               src="assets/shots/place-en-light.webp"
               width="560"
-              height="874"
+              height="860"
               alt="Hardy Here place screen with a hardiness zone scale and local garden details"
               loading="lazy"
               decoding="async"
