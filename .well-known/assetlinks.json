@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.hardyhere.app",
+      "sha256_cert_fingerprints": ["B0:4A:1A:77:D9:57:B8:01:4C:D2:A6:FD:EF:C9:21:91:B5:0D:FF:B0:08:47:19:9F:B9:DC:D9:38:B7:03:71:ED"]
+    }
+  }
+]

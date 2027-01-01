@@ -1,0 +1,1367 @@
+<!doctype html>
+<html lang="es" data-zcode-design>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Hardy Here para Android — Conoce el clima de tu jardín</title>
+    <meta name="description" content="Hardy Here para Android es una referencia de jardinería para Estados Unidos. Ingresa tu código postal, mira tu clima local y verifica una planta o variedad con una fuente y fecha bajo cada dato." />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="theme-color" content="#f5f6ee" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0a1d14" media="(prefers-color-scheme: dark)" />
+    <link rel="canonical" href="https://hardyhere.com/es/android/" />
+    <link rel="icon" href="../../assets/icons/icon-192.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Hardy Here" />
+    <meta property="og:title" content="Hardy Here para Android — Conoce el clima de tu jardín" />
+    <meta property="og:description" content="Hardy Here para Android: clima local por código postal, plantas y variedades con fuentes y fechas, favoritos y tu propia lista de plantas." />
+    <meta property="og:url" content="https://hardyhere.com/es/android/" />
+    <meta property="og:image" content="https://hardyhere.com/assets/icons/icon-192.png" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --hh-paper: #f5f6ee;
+        --hh-paper-blue: #edf4fa;
+        --hh-panel: rgba(255, 255, 255, 0.88);
+        --hh-panel-strong: rgba(255, 255, 255, 0.96);
+        --hh-text: #122619;
+        --hh-muted: #2f4939;
+        --hh-brand: #175239;
+        --hh-green: #1c5a3c;
+        --hh-on-green: #ffffff;
+        --hh-border: #c6dbc8;
+        --hh-soft: #e7f0e9;
+        --hh-sky: #dcecf8;
+        --hh-cream: #fff3e0;
+        --hh-radius-lg: 18px;
+        --hh-radius-md: 12px;
+        --hh-shadow: 0 18px 45px rgba(21, 56, 40, 0.12), 0 3px 10px rgba(21, 56, 40, 0.06);
+        --hh-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --hh-paper: #0a1d14;
+          --hh-paper-blue: #102718;
+          --hh-panel: rgba(9, 25, 17, 0.8);
+          --hh-panel-strong: rgba(7, 22, 15, 0.9);
+          --hh-text: #dceadf;
+          --hh-muted: #a9c6b2;
+          --hh-brand: #86cfa4;
+          --hh-green: #2c674d;
+          --hh-border: rgba(134, 207, 164, 0.28);
+          --hh-soft: #163423;
+          --hh-sky: #163423;
+          --hh-cream: #2b2518;
+          --hh-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+        }
+
+        body::before {
+          background-image: url("../../brand/background-dark.webp?v=5");
+          opacity: 0.28;
+        }
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        -webkit-text-size-adjust: 100%;
+      }
+
+      body {
+        margin: 0;
+        overflow-x: clip;
+        background: var(--hh-paper);
+        color: var(--hh-text);
+        font: 17px/1.55 var(--hh-font);
+        overflow-wrap: anywhere;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+        background-image: url("../../brand/background-light.webp?v=5");
+        background-size: 500px auto;
+        background-position: center top;
+        background-repeat: repeat;
+        opacity: 0.22;
+      }
+
+      body > * {
+        position: relative;
+        z-index: 1;
+      }
+
+      .hh-nowrap {
+        white-space: nowrap;
+      }
+
+      h1,
+      h2,
+      h3,
+      p,
+      dl,
+      dd,
+      figure {
+        margin: 0;
+      }
+
+      h1,
+      h2,
+      h3 {
+        color: var(--hh-text);
+        font-weight: 750;
+        text-wrap: balance;
+      }
+
+      img {
+        max-width: 100%;
+      }
+
+      :focus-visible {
+        outline: 2px solid var(--hh-brand);
+        outline-offset: 3px;
+      }
+
+      .hh-wrap {
+        width: min(1120px, 100%);
+        margin-inline: auto;
+        padding-inline: 20px;
+      }
+
+      .hh-skip {
+        position: absolute;
+        left: -10000px;
+        top: 12px;
+        display: inline-flex;
+        align-items: center;
+        min-height: 48px;
+        padding: 10px 16px;
+        border-radius: var(--hh-radius-md);
+        background: var(--hh-panel-strong);
+        color: var(--hh-brand);
+        font-weight: 650;
+      }
+
+      .hh-skip:focus {
+        left: 16px;
+      }
+
+      .hh-header {
+        padding-block: 12px 0;
+      }
+
+      .hh-header-inner {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        padding: 10px 12px;
+        border: 1px solid var(--hh-border);
+        border-radius: var(--hh-radius-lg);
+        background: var(--hh-panel-strong);
+        box-shadow: var(--hh-shadow);
+        backdrop-filter: blur(10px);
+      }
+
+      .hh-brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        min-height: 48px;
+        color: var(--hh-brand);
+        font-size: 20px;
+        font-weight: 750;
+        letter-spacing: -0.02em;
+        text-decoration: none;
+      }
+
+      .hh-brand img {
+        display: block;
+        flex: none;
+        width: 44px;
+        height: 44px;
+      }
+
+      .hh-nav {
+        display: flex;
+        flex: 0 0 100%;
+        flex-wrap: wrap;
+        gap: 4px;
+      }
+
+      .hh-nav a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        padding: 8px 10px;
+        border-radius: 10px;
+        color: var(--hh-muted);
+        font-size: 16px;
+        text-decoration: none;
+      }
+
+      .hh-nav a:hover {
+        background: var(--hh-soft);
+        color: var(--hh-brand);
+      }
+
+      @media (max-width: 799px) {
+        .hh-nav.hh-nav--pairs a {
+          flex: 1 1 calc(50% - 2px);
+        }
+      }
+
+      .hh-lang-switch {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 4px;
+      }
+
+      .hh-lang-switch a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 44px;
+        min-height: 44px;
+        padding: 8px 10px;
+        border-radius: 10px;
+        color: var(--hh-muted);
+        font-size: 16px;
+        font-weight: 650;
+        text-decoration: none;
+      }
+
+      .hh-lang-switch a:hover,
+      .hh-lang-switch a[aria-current="page"] {
+        background: var(--hh-soft);
+        color: var(--hh-brand);
+      }
+
+      .hh-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 52px;
+        padding: 12px 20px;
+        border: 1px solid transparent;
+        border-radius: var(--hh-radius-md);
+        font: inherit;
+        font-size: 17px;
+        font-weight: 650;
+        line-height: 1.4;
+        text-align: center;
+        text-decoration: none;
+        cursor: pointer;
+        max-width: 100%;
+        overflow-wrap: anywhere;
+        transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+      }
+
+      .hh-btn-primary {
+        border-color: #174b32;
+        background: var(--hh-green);
+        color: var(--hh-on-green);
+        box-shadow: 0 6px 14px rgba(21, 56, 40, 0.16);
+      }
+
+      .hh-btn-primary:hover {
+        background: #174b32;
+        transform: translateY(-2px);
+      }
+
+      .hh-btn-primary:active {
+        transform: translateY(0);
+      }
+
+      .hh-btn-secondary {
+        border-color: var(--hh-border);
+        background: var(--hh-soft);
+        color: var(--hh-brand);
+      }
+
+      .hh-btn-secondary:hover {
+        background: var(--hh-soft);
+        transform: translateY(-2px);
+      }
+
+      .hh-header-cta {
+        min-height: 46px;
+        margin-left: auto;
+        padding: 10px 14px;
+        font-size: 16px;
+      }
+
+      .hh-text-link {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        color: var(--hh-brand);
+        font-weight: 650;
+        text-underline-offset: 3px;
+      }
+
+      .hh-hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 24px;
+        padding-block: 28px 12px;
+      }
+
+      .hh-hero-copy {
+        min-width: 0;
+        padding: 24px;
+        border: 1px solid var(--hh-border);
+        border-radius: 22px;
+        background: var(--hh-panel);
+        box-shadow: var(--hh-shadow);
+        backdrop-filter: blur(12px);
+      }
+
+      .hh-eyebrow {
+        margin-bottom: 10px;
+        color: var(--hh-brand);
+        font-size: 16px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+
+      .hh-hero h1 {
+        max-width: 12ch;
+        font-size: clamp(36px, 8vw, 64px);
+        line-height: 1.04;
+        letter-spacing: -0.045em;
+      }
+
+      .hh-lead {
+        max-width: 58ch;
+        margin-top: 18px;
+        color: var(--hh-muted);
+        font-size: 19px;
+        line-height: 1.55;
+      }
+
+      .hh-status {
+        display: inline-flex;
+        align-items: center;
+        min-height: 36px;
+        margin-top: 18px;
+        padding: 6px 12px;
+        border: 1px solid var(--hh-border);
+        border-radius: 999px;
+        background: var(--hh-soft);
+        color: var(--hh-brand);
+        font-size: 16px;
+        font-weight: 650;
+      }
+
+      .hh-zip-form {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 8px;
+        margin-top: 22px;
+      }
+
+      .hh-zip-form label {
+        grid-column: 1 / -1;
+        min-height: 24px;
+        color: var(--hh-muted);
+        font-size: 16px;
+      }
+
+      .hh-zip-form input {
+        min-width: 0;
+        min-height: 52px;
+        padding: 12px 16px;
+        border: 1px solid var(--hh-border);
+        border-radius: var(--hh-radius-md);
+        background: var(--hh-panel-strong);
+        color: var(--hh-text);
+        font: inherit;
+        font-size: 18px;
+      }
+
+      .hh-live-example,
+      .hh-reminders {
+        padding: 24px;
+      }
+
+      .hh-example-row {
+        display: grid;
+        grid-template-columns: minmax(120px, 0.35fr) minmax(0, 1fr);
+        gap: 8px 16px;
+        padding: 8px 0;
+        border-bottom: 1px solid var(--hh-border);
+      }
+
+      .hh-example-row dt,
+      .hh-example-row dd {
+        margin: 0;
+        font-size: 16px;
+        line-height: 1.4;
+      }
+
+      .hh-example-row dt,
+      .hh-example-source {
+        color: var(--hh-muted);
+      }
+
+      .hh-example-source {
+        margin-top: 4px;
+        font-size: 16px;
+        line-height: 1.4;
+        overflow-wrap: anywhere;
+      }
+
+      /* Ссылка источника — как текстовая ссылка посадочной: зона нажатия 44 px
+         и цвет бренда, чтобы читалось в обеих основах (шаг Сайт3). */
+      .hh-example-source a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        color: var(--hh-brand);
+        text-underline-offset: 3px;
+      }
+
+      .hh-reminders p,
+      .hh-final-links {
+        margin-top: 16px;
+        color: var(--hh-muted);
+        font-size: 16px;
+        line-height: 1.5;
+      }
+
+      .hh-reminders .hh-btn {
+        margin-top: 16px;
+      }
+
+      .hh-cta-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 12px;
+        margin-top: 22px;
+      }
+
+      .hh-path-browser { order: 1; }
+      .hh-path-telegram { order: 2; }
+      .hh-path-android { order: 3; }
+
+      @media (pointer: coarse) {
+        .hh-path-android { order: 1; }
+        .hh-path-telegram { order: 2; }
+        .hh-path-browser { order: 3; }
+      }
+
+      .hh-cta-note {
+        margin-top: 12px;
+        color: var(--hh-muted);
+        font-size: 16px;
+      }
+
+      .hh-stats {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+        margin-top: 24px;
+        padding-top: 16px;
+        border-top: 1px solid var(--hh-border);
+      }
+
+      .hh-stat {
+        min-width: 0;
+      }
+
+      .hh-stat dt {
+        color: var(--hh-brand);
+        font-size: 26px;
+        font-weight: 750;
+        line-height: 1.1;
+        overflow-wrap: anywhere;
+      }
+
+      .hh-stat dd {
+        margin-top: 6px;
+        color: var(--hh-muted);
+        font-size: 16px;
+        line-height: 1.4;
+      }
+
+      .hh-measure {
+        margin-top: 12px;
+        color: var(--hh-muted);
+        font-size: 16px;
+      }
+
+      .hh-visual {
+        position: relative;
+        min-width: 0;
+        min-height: 520px;
+        padding-top: 20px;
+        isolation: isolate;
+      }
+
+      .hh-halo {
+        position: absolute;
+        z-index: -1;
+        top: 42%;
+        left: 50%;
+        width: min(90%, 360px);
+        aspect-ratio: 1;
+        transform: translate(-50%, -50%);
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(103, 188, 143, 0.28), rgba(122, 170, 214, 0.14) 48%, transparent 72%);
+        filter: blur(4px);
+      }
+
+      .hh-phone-float {
+        position: relative;
+        width: min(100%, 340px);
+        margin-inline: auto;
+        perspective: 1100px;
+        transform-style: preserve-3d;
+      }
+
+      .hh-phone-float::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        bottom: -14px;
+        width: 76%;
+        height: 26px;
+        border-radius: 50%;
+        background: radial-gradient(ellipse at center, rgba(21, 56, 40, 0.24), rgba(21, 56, 40, 0.1) 55%, transparent 78%);
+        filter: blur(5px);
+        transform: translateX(-50%) translateZ(-2px);
+        animation: hh-phone-shadow 8s ease-in-out infinite;
+      }
+
+      .hh-phone-stack {
+        position: relative;
+        /* Шаг «Лендинг-2» (30.12.2026): макет шире, чтобы основной текст
+           приложения в нём читался не мельче 13 px (было min(70vw, 264px),
+           текст ~11 px). Внешний контейнер .hh-phone-float — до 340 px,
+           телефон в него помещается. */
+        width: min(84vw, 310px);
+        margin-inline: auto;
+        transform-style: preserve-3d;
+        animation: hh-phone-sway 8s ease-in-out infinite;
+      }
+
+      @keyframes hh-phone-sway {
+        0%,
+        100% {
+          transform: rotateY(-4.5deg) rotateX(2deg) translateY(0);
+        }
+        25% {
+          transform: rotateY(0deg) rotateX(0.5deg) translateY(-7px);
+        }
+        50% {
+          transform: rotateY(4.5deg) rotateX(-1.5deg) translateY(0);
+        }
+        75% {
+          transform: rotateY(0deg) rotateX(0.5deg) translateY(-7px);
+        }
+      }
+
+      @keyframes hh-phone-shadow {
+        0%,
+        50%,
+        100% {
+          transform: translateX(-50%) translateZ(-2px) scale(1);
+          opacity: 1;
+        }
+        25%,
+        75% {
+          transform: translateX(-50%) translateZ(-2px) scale(0.88);
+          opacity: 0.7;
+        }
+      }
+
+      .hh-phone-back,
+      .hh-phone {
+        border-radius: 42px;
+      }
+
+      .hh-phone-back {
+        position: absolute;
+        inset: 0;
+        opacity: 0.72;
+        background: linear-gradient(145deg, #c6dbc8, #8fb7a0);
+        box-shadow: 0 20px 36px rgba(21, 56, 40, 0.12);
+        transform: translate3d(16px, 20px, -40px);
+        transition: transform 0.25s ease;
+      }
+
+      .hh-phone {
+        position: relative;
+        padding: 9px;
+        border: 1px solid rgba(16, 39, 24, 0.65);
+        background: linear-gradient(145deg, #365c47, #102718 70%);
+        box-shadow: 0 28px 50px rgba(21, 56, 40, 0.2), 0 8px 16px rgba(21, 56, 40, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+        transform-style: preserve-3d;
+        transition: transform 0.25s ease;
+      }
+
+      .hh-phone-screen {
+        position: relative;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 560 / 1091;
+        overflow: hidden;
+        border-radius: 33px;
+        background: var(--hh-paper-blue);
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+      }
+
+      .hh-phone-screen picture {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+
+      .hh-phone-screen img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+
+      .hh-glass-note {
+        position: relative;
+        z-index: 3;
+        width: 100%;
+        margin: 20px auto 0;
+        padding: 14px 16px;
+        border: 1px solid var(--hh-border);
+        border-radius: 14px;
+        background: var(--hh-panel);
+        box-shadow: var(--hh-shadow);
+        backdrop-filter: blur(12px);
+        color: var(--hh-muted);
+        font-size: 16px;
+        line-height: 1.4;
+      }
+
+      .hh-glass-note strong {
+        display: block;
+        margin-top: 4px;
+        color: var(--hh-brand);
+        font-size: 18px;
+      }
+
+      .hh-glass-note span {
+        display: block;
+      }
+
+      @supports (animation-timeline: view()) {
+        .hh-phone-float {
+          animation: hh-phone-parallax linear both;
+          animation-timeline: view();
+          animation-range: entry 0% exit 100%;
+        }
+      }
+
+      @keyframes hh-phone-parallax {
+        from {
+          transform: translateY(12px);
+        }
+        to {
+          transform: translateY(-12px);
+        }
+      }
+
+      @media (hover: hover) and (pointer: fine) {
+        .hh-visual:hover .hh-phone {
+          transform: translateY(-4px);
+        }
+
+        .hh-visual:hover .hh-phone-back {
+          transform: translate3d(20px, 24px, -40px);
+        }
+      }
+
+      .hh-section {
+        padding-block: 24px;
+      }
+
+      .hh-section-head {
+        max-width: 720px;
+        margin-bottom: 20px;
+      }
+
+      .hh-section h2,
+      .hh-privacy h2,
+      .hh-final h2 {
+        font-size: clamp(28px, 5vw, 40px);
+        line-height: 1.12;
+        letter-spacing: -0.025em;
+      }
+
+      .hh-section-head > p:last-child {
+        margin-top: 12px;
+        color: var(--hh-muted);
+        font-size: 17px;
+        line-height: 1.55;
+      }
+
+      .hh-panel {
+        border: 1px solid var(--hh-border);
+        border-radius: var(--hh-radius-lg);
+        background: var(--hh-panel-strong);
+        box-shadow: var(--hh-shadow);
+      }
+
+      .hh-steps,
+      .hh-feature-grid,
+      .hh-screen-grid,
+      .hh-faq-list {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .hh-install-steps {
+        margin-top: 12px;
+      }
+
+      .hh-install-steps + .hh-panel {
+        margin-top: 20px;
+      }
+
+      .hh-step {
+        display: flex;
+        align-items: flex-start;
+        gap: 16px;
+        padding: 20px;
+        border: 1px solid var(--hh-border);
+        border-radius: 14px;
+        background: var(--hh-panel);
+        box-shadow: 0 8px 20px rgba(21, 56, 40, 0.07);
+      }
+
+      .hh-step-number {
+        display: grid;
+        flex: 0 0 40px;
+        place-items: center;
+        width: 40px;
+        height: 40px;
+        border: 1px solid var(--hh-border);
+        border-radius: 50%;
+        background: var(--hh-soft);
+        color: var(--hh-brand);
+        font-size: 20px;
+        font-weight: 700;
+      }
+
+      .hh-step h3,
+      .hh-feature h3 {
+        font-size: 20px;
+        line-height: 1.25;
+      }
+
+      .hh-step p,
+      .hh-feature p {
+        margin-top: 8px;
+        color: var(--hh-muted);
+        font-size: 16px;
+        line-height: 1.5;
+      }
+
+      .hh-feature {
+        padding: 20px;
+        border: 1px solid var(--hh-border);
+        border-radius: 14px;
+        background: var(--hh-panel);
+        box-shadow: 0 8px 20px rgba(21, 56, 40, 0.07);
+      }
+
+      .hh-screen {
+        padding: 12px;
+        border: 1px solid var(--hh-border);
+        border-radius: var(--hh-radius-lg);
+        background: var(--hh-panel);
+        box-shadow: 0 10px 24px rgba(21, 56, 40, 0.09);
+      }
+
+      .hh-screen img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border: 1px solid var(--hh-border);
+        border-radius: var(--hh-radius-md);
+        background: var(--hh-paper-blue);
+      }
+
+      .hh-screen figcaption {
+        display: grid;
+        gap: 4px;
+        padding: 12px 4px 4px;
+        color: var(--hh-muted);
+        font-size: 16px;
+      }
+
+      .hh-screen figcaption strong {
+        color: var(--hh-text);
+        font-size: 18px;
+      }
+
+      .hh-privacy {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+        padding: 24px;
+      }
+
+      .hh-privacy p:not(.hh-eyebrow) {
+        margin-top: 12px;
+        color: var(--hh-muted);
+        font-size: 17px;
+        line-height: 1.55;
+      }
+
+      .hh-privacy-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .hh-faq-list {
+        max-width: 800px;
+      }
+
+      .hh-faq {
+        padding: 0 18px;
+        border: 1px solid var(--hh-border);
+        border-radius: 14px;
+        background: var(--hh-panel);
+      }
+
+      .hh-faq summary {
+        display: flex;
+        align-items: center;
+        min-height: 56px;
+        padding: 14px 0;
+        color: var(--hh-text);
+        font-size: 18px;
+        font-weight: 650;
+        cursor: pointer;
+        list-style: none;
+      }
+
+      .hh-faq summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .hh-faq summary::after {
+        content: "+";
+        margin-left: auto;
+        padding-left: 12px;
+        color: var(--hh-brand);
+        font-size: 24px;
+        line-height: 1;
+      }
+
+      .hh-faq[open] summary::after {
+        content: "−";
+      }
+
+      .hh-faq p {
+        padding-bottom: 18px;
+        color: var(--hh-muted);
+        font-size: 16px;
+        line-height: 1.55;
+      }
+
+      .hh-faq[open] p {
+        animation: hh-faq-reveal 150ms cubic-bezier(0.2, 0, 0, 1) both;
+      }
+
+      @keyframes hh-faq-reveal {
+        from {
+          opacity: 0;
+          transform: translateY(-4px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .hh-final-card {
+        padding: 32px 24px;
+        text-align: center;
+      }
+
+      .hh-final-card > p:not(.hh-eyebrow) {
+        margin-top: 12px;
+        color: var(--hh-muted);
+        font-size: 17px;
+      }
+
+      .hh-final-card .hh-cta-row {
+        justify-content: center;
+      }
+
+      .hh-final-card .hh-btn {
+        margin: 0;
+      }
+
+      .hh-footer {
+        padding-block: 24px 32px;
+      }
+
+      .hh-footer-card {
+        padding: 20px;
+      }
+
+      .hh-footer p {
+        color: var(--hh-muted);
+        font-size: 16px;
+        line-height: 1.5;
+      }
+
+      .hh-footer p + p {
+        margin-top: 10px;
+      }
+
+      .hh-footer-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 16px;
+        margin-top: 12px;
+      }
+
+      @media (min-width: 640px) {
+        .hh-wrap {
+          padding-inline: 28px;
+        }
+
+        .hh-steps {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .hh-steps.hh-steps--pairs {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .hh-step {
+          display: block;
+          padding: 22px;
+        }
+
+        .hh-step-number {
+          margin-bottom: 16px;
+        }
+
+        .hh-feature-grid,
+        .hh-screen-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .hh-privacy {
+          grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+          align-items: center;
+        }
+      }
+
+      @media (min-width: 800px) {
+        .hh-header-inner {
+          flex-wrap: nowrap;
+        }
+
+        .hh-nav {
+          flex-basis: auto;
+          margin-left: auto;
+        }
+
+        .hh-header-cta {
+          margin-left: 0;
+        }
+
+        .hh-hero {
+          grid-template-columns: minmax(0, 1.05fr) minmax(340px, 0.95fr);
+          align-items: stretch;
+          gap: 32px;
+          padding-block: 42px 24px;
+        }
+
+        .hh-hero-copy {
+          display: flex;
+          flex-direction: column;
+          padding: 36px;
+        }
+
+        /* Телефонный макет стал выше, карточка героя растягивается по сетке:
+           свободное место делится поровну между тремя отступами
+           (шаг «Лендинг-2б», 31.12.2026; только на ширине от 800 px). */
+        .hh-lead {
+          margin-top: auto;
+        }
+
+        .hh-zip-form {
+          margin-top: auto;
+        }
+
+        .hh-stats {
+          margin-top: auto;
+        }
+
+        .hh-visual {
+          min-height: 610px;
+        }
+
+        .hh-section {
+          padding-block: 32px;
+        }
+
+        .hh-screen-grid {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .hh-final-card {
+          padding: 44px;
+        }
+      }
+
+      @media (max-width: 420px) {
+        .hh-wrap {
+          padding-inline: 16px;
+        }
+
+        .hh-header-inner {
+          gap: 8px;
+          padding: 8px;
+        }
+
+        .hh-brand {
+          gap: 8px;
+          font-size: 18px;
+        }
+
+        .hh-brand img {
+          width: 40px;
+          height: 40px;
+        }
+
+        .hh-header-cta {
+          padding-inline: 10px;
+          font-size: 16px;
+        }
+
+        .hh-hero-copy {
+          padding: 20px;
+        }
+
+        .hh-hero h1 {
+          font-size: 38px;
+        }
+
+        .hh-lead {
+          font-size: 17px;
+        }
+
+        .hh-zip-form {
+          grid-template-columns: minmax(0, 1fr);
+        }
+
+        .hh-example-row {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 4px;
+        }
+
+        .hh-cta-row .hh-btn {
+          width: 100%;
+        }
+
+        .hh-stats {
+          gap: 6px;
+        }
+
+        .hh-stat dt {
+          font-size: 23px;
+        }
+
+        .hh-step {
+          gap: 12px;
+          padding: 16px;
+        }
+
+        .hh-step-number {
+          flex-basis: 36px;
+          width: 36px;
+          height: 36px;
+        }
+
+        .hh-glass-note {
+          width: 100%;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+
+        .hh-btn,
+        .hh-phone,
+        .hh-phone-back {
+          transition: none;
+        }
+
+        .hh-phone-float::after,
+        .hh-phone-stack,
+        .hh-phone-float,
+        .hh-faq[open] p {
+          animation: none !important;
+        }
+
+        .hh-visual:hover .hh-phone {
+          transform: none;
+        }
+
+        .hh-visual:hover .hh-phone-back {
+          transform: translate3d(16px, 20px, -40px);
+        }
+
+        .hh-btn-primary:hover,
+        .hh-btn-secondary:hover {
+          transform: none;
+        }
+      }
+
+      @media (prefers-reduced-transparency: reduce) {
+        .hh-header-inner,
+        .hh-hero-copy,
+        .hh-glass-note {
+          background: var(--hh-panel-strong);
+          backdrop-filter: none;
+        }
+      }
+
+      @media (prefers-color-scheme: dark) {
+        .hh-halo {
+          background: radial-gradient(circle, rgba(0, 0, 0, 0.42), rgba(0, 0, 0, 0.22) 48%, transparent 72%);
+        }
+
+        .hh-phone-back {
+          background: linear-gradient(145deg, #1a3828, #0c2017);
+          box-shadow: 0 20px 36px rgba(0, 0, 0, 0.45);
+        }
+
+        .hh-phone {
+          box-shadow: 0 28px 50px rgba(0, 0, 0, 0.5), 0 8px 16px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+        }
+
+        .hh-phone-float::after {
+          background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.22) 55%, transparent 78%);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="hh-skip" href="#main">Saltar al contenido</a>
+
+    <header class="hh-header hh-wrap">
+      <div class="hh-header-inner">
+        <a class="hh-brand" href="../../" aria-label="Hardy Here — sitio web">
+          <img src="../../brand/sign-cutout.png" width="44" height="44" alt="" />
+          <span>Hardy Here</span>
+        </a>
+        <nav class="hh-nav hh-nav--pairs" aria-label="Secciones de la página">
+          <a href="#install-android">Instalar</a>
+          <a href="#what-it-does">Qué hace</a>
+          <a href="#how-it-works">Cómo funciona</a>
+          <a href="#signing-in">Iniciar sesión</a>
+        </nav>
+        <nav class="hh-lang-switch" aria-label="Idioma">
+          <a href="/android/" hreflang="en" lang="en">EN</a>
+          <a href="/es/android/" hreflang="es" lang="es" aria-current="page">ES</a>
+          <a href="/ru/android/" hreflang="ru" lang="ru">RU</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hh-hero hh-wrap" id="top" aria-labelledby="hero-title">
+        <div class="hh-hero-copy">
+          <p class="hh-eyebrow">Hardy Here para Android</p>
+          <h1 id="hero-title">Guarda Hardy Here en tu teléfono</h1>
+          <p class="hh-lead">Instala la aplicación desde esta página para guardar tus lugares, favoritos y lista de plantas en este dispositivo. Iniciar sesión es opcional.</p>
+          <div class="hh-cta-row">
+            <a class="hh-btn hh-btn-primary" href="../../android/HardyHere-1.0.1.apk" download>Descargar el APK</a>
+            <a class="hh-btn hh-btn-secondary" href="../../app/">Abrir la aplicación web</a>
+          </div>
+          <p class="hh-cta-note"><a class="hh-text-link" href="https://t.me/HardyHere_bot">Abrir @HardyHere_bot</a></p>
+          <p class="hh-cta-note">Pruebas cerradas: los probadores descargan el APK desde esta página con su usuario y contraseña. Todavía no hay una publicación en Google Play.</p>
+        </div>
+
+        <div class="hh-visual">
+          <div class="hh-halo" aria-hidden="true"></div>
+          <div class="hh-phone-float">
+            <div class="hh-phone-stack">
+              <div class="hh-phone-back" aria-hidden="true"></div>
+              <div class="hh-phone">
+                <div class="hh-phone-screen">
+                  <picture>
+                    <source media="(prefers-color-scheme: dark)" srcset="../../shots/entry-es-dark.webp?v=6" />
+                    <img
+                      src="../../shots/entry-es-light.webp?v=6"
+                      width="560"
+                      height="874"
+                      alt="Pantalla principal de la aplicación Hardy Here"
+                      fetchpriority="high"
+                      decoding="async"
+                    />
+                  </picture>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="hh-glass-note">
+            <span>Pruebas cerradas</span>
+            <strong>Versión 1.0.1</strong>
+            <span>Android 7.0 o posterior</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="hh-section hh-wrap" id="install-android" aria-labelledby="install-android-title">
+        <div class="hh-section-head">
+          <p class="hh-eyebrow">Instala en Android</p>
+          <h2 id="install-android-title">Cómo instalar en Android</h2>
+          <p>Los probadores descargan el APK directamente desde esta página con su usuario y contraseña. Todavía no hay una publicación en Google Play.</p>
+        </div>
+        <ol class="hh-steps hh-install-steps hh-steps--pairs">
+          <li class="hh-step"><span class="hh-step-number" aria-hidden="true">1</span><div><h3>Descarga el archivo</h3><p>Pulsa «Descargar el APK», introduce tu usuario y contraseña de probador y guarda HardyHere-1.0.1.apk.</p></div></li>
+          <li class="hh-step"><span class="hh-step-number" aria-hidden="true">2</span><div><h3>Configurar la instalación desde esta fuente</h3><p>Si Android lo solicita, permite la instalación desde este navegador o el gestor de archivos. El ajuste exacto depende de tu versión de Android.</p></div></li>
+          <li class="hh-step"><span class="hh-step-number" aria-hidden="true">3</span><div><h3>Instala la aplicación</h3><p>Abre el archivo descargado y confirma la instalación.</p></div></li>
+          <li class="hh-step"><span class="hh-step-number" aria-hidden="true">4</span><div><h3>Abre Hardy Here</h3><p>Pulsa Abrir después de la instalación o busca Hardy Here en la lista de aplicaciones.</p></div></li>
+        </ol>
+        <article class="hh-panel hh-reminders">
+          <h3>HardyHere-1.0.1.apk</h3>
+          <p>Versión 1.0.1 (versionCode 2) · 4,015,578 bytes (3.83 MiB) · Fecha del archivo: <span class="hh-nowrap">2026-12-28</span></p>
+          <p>Android 7.0 o posterior (minSdk 24).</p>
+          <p>SHA-256:<br /><code>9e199d6f70ccae2280b4c0c158943a95386035a2aa08a0f5e8f04987bb332d18</code></p>
+          <a class="hh-btn hh-btn-primary" href="../../android/HardyHere-1.0.1.apk" download>Descargar el APK</a>
+        </article>
+      </section>
+
+      <section class="hh-section hh-wrap" aria-labelledby="before-install-title">
+        <div class="hh-panel hh-reminders">
+          <h2 id="before-install-title">Antes de instalar</h2>
+          <ul>
+            <li>Usa un navegador que pueda descargar archivos.</li>
+            <li>El APK es una compilación de prueba con firma propia, no una versión de Google Play.</li>
+            <li>Tu jardín permanece en este dispositivo; iniciar sesión es opcional.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="hh-section hh-wrap" aria-labelledby="what-it-does">
+        <div class="hh-section-head">
+          <p class="hh-eyebrow">Una pequeña referencia</p>
+          <h2 id="what-it-does">Qué hace</h2>
+          <p>Respuestas a las preguntas que hacen primero los jardineros nuevos: ¿cuál es mi clima y puede probarse esta planta aquí.</p>
+        </div>
+        <div class="hh-screen-grid">
+          <article class="hh-panel hh-feature">
+            <h3>Clima local</h3>
+            <p>Ingresa un código postal de EE. UU. y consulta tu zona de rusticidad del USDA, fechas de heladas del NOAA, duración de la temporada, notas sobre el suelo, precipitaciones y regiones de pruebas cercanas.</p>
+          </article>
+          <article class="hh-panel hh-feature">
+            <h3>Verifica antes de plantar</h3>
+            <p>Busca una variedad o planta y lee una evaluación honesta, con la fuente y la fecha bajo cada dato.</p>
+          </article>
+          <article class="hh-panel hh-feature">
+            <h3>Tu jardín</h3>
+            <p>Guarda favoritos, una lista de Mis plantas, lugares gratis en tu plan y notas de riego para la próxima temporada.</p>
+          </article>
+          <article class="hh-panel hh-feature">
+            <h3>Plantas nativas y césped</h3>
+            <p>Explora especies nativas de tu región y compara dos formas de cuidar el césped antes de cavar o sembrar.</p>
+          </article>
+          <article class="hh-panel hh-feature">
+            <h3>Idiomas</h3>
+            <p>La aplicación y la referencia están disponibles en inglés, español y ruso.</p>
+          </article>
+          <article class="hh-panel hh-feature">
+            <h3>Funciona con Telegram</h3>
+            <p>La mini aplicación de Telegram está disponible ahora. Android está en pruebas cerradas: los probadores descargan la compilación de prueba desde esta página con su usuario y contraseña, no desde Google Play.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="hh-section hh-wrap" aria-labelledby="how-it-works">
+        <div class="hh-section-head">
+          <p class="hh-eyebrow">Tres pasos simples</p>
+          <h2 id="how-it-works">Cómo funciona</h2>
+          <p>Tres pasos, sin necesidad de cuenta.</p>
+        </div>
+        <ol class="hh-steps">
+          <li class="hh-step"><span class="hh-step-number" aria-hidden="true">1</span><div><h3>Ingresa tu código postal o pulsa «Usar mi ubicación»</h3><p>La ubicación exacta no se guarda. La aplicación solo conserva el código postal más cercano.</p></div></li>
+          <li class="hh-step"><span class="hh-step-number" aria-hidden="true">2</span><div><h3>Conoce tu lugar</h3><p>La zona, las fechas de heladas, la duración de la temporada, el suelo y las precipitaciones se reúnen en una pantalla para tu zona.</p></div></li>
+          <li class="hh-step"><span class="hh-step-number" aria-hidden="true">3</span><div><h3>Verifica una planta o variedad</h3><p>Cada dato incluye una fuente y una fecha, para que puedas valorar su actualidad antes de comprar semillas.</p></div></li>
+        </ol>
+      </section>
+
+      <section class="hh-section hh-wrap" aria-labelledby="signing-in">
+        <div class="hh-privacy hh-panel">
+          <div>
+            <p class="hh-eyebrow">Tu jardín permanece en tu dispositivo</p>
+            <h2 id="signing-in">Iniciar sesión</h2>
+            <p>Iniciar sesión es opcional. Inicia sesión con Telegram o Google para asociar tu nombre con la aplicación.</p>
+            <ul>
+              <li>Tu jardín, favoritos y lista de plantas permanecen en tu dispositivo.</li>
+              <li>Sin anuncios ni rastreadores.</li>
+              <li>La aplicación guarda solo lo necesario para funcionar.</li>
+            </ul>
+          </div>
+          <div class="hh-privacy-actions">
+            <a class="hh-btn hh-btn-secondary" href="../../android/privacy/es/">Política de privacidad</a>
+            <a class="hh-text-link" href="../../android/terms/es/">Términos de uso</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="hh-section hh-wrap hh-final" aria-labelledby="final-title">
+        <div class="hh-final-card hh-panel">
+          <p class="hh-eyebrow">Hardy Here para Android</p>
+          <h2 id="final-title">¿Listo para comprobar tu jardín?</h2>
+          <div class="hh-cta-row">
+            <a class="hh-btn hh-btn-primary" href="../../app/">Abrir la aplicación web</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="hh-footer hh-wrap">
+      <div class="hh-footer-card hh-panel">
+        <p>Hardy Here es una referencia independiente de jardinería, no un representante oficial del USDA, NOAA, NRCS, All-America Selections ni ninguna universidad.</p>
+        <p>Hardy Here es de Igor y es gestionado por Igor.</p>
+        <p class="hh-build-stamp" data-build-stamp="2027-01-01 · 5a8b193">Compilación: 2027-01-01 · 5a8b193</p>
+        <div class="hh-footer-links">
+          <a class="hh-text-link" href="../">Sitio web</a>
+          <a class="hh-text-link" href="../../app/">Aplicación web</a>
+          <a class="hh-text-link" href="https://t.me/HardyHere_bot">Bot de Telegram</a>
+          <a class="hh-text-link" href="../../android/privacy/es/">Política de privacidad</a>
+          <a class="hh-text-link" href="../../android/terms/es/">Términos de uso</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

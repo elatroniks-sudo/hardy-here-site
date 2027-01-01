@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es" data-zcode-design>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Política de privacidad — Hardy Here</title>
+<meta name="description" content="Información legal para Hardy Here, la aplicación de consulta para jardineros de EE. UU.">
+<meta name="theme-color" content="#f5f6ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a1d14" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://hardyhere.com/android/privacy/es/">
+<style>
+  :root{
+    color-scheme:light dark;
+    --paper:#f5f6ee;
+    --panel:rgba(255,255,255,0.9);
+    --text:#122619;
+    --muted:#2f4939;
+    --brand:#175239;
+    --green:#1c5a3c;
+    --border:#c6dbc8;
+    --soft:#e7f0e9;
+    --radius:18px;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --paper:#0a1d14;
+      --panel:rgba(7,22,15,0.9);
+      --text:#dceadf;
+      --muted:#a9c6b2;
+      --brand:#86cfa4;
+      --green:#2c674d;
+      --border:rgba(134,207,164,0.28);
+      --soft:#163423;
+    }
+    .crumbs a,.footer-links a{color:var(--brand);}
+  }
+  *,*::before,*::after{box-sizing:border-box;}
+  html{font-size:17px;-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--text);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    line-height:1.65;
+    overflow-wrap:anywhere;
+  }
+  a{color:var(--brand);}
+  a:hover{color:var(--green);}
+  a:focus-visible{outline:3px solid var(--green);outline-offset:3px;border-radius:6px;}
+  img{max-width:100%;height:auto;display:block;}
+  h1,h2{line-height:1.25;letter-spacing:-.01em;margin:0 0 .6rem;}
+  h1{font-size:1.85rem;}
+  h2{font-size:1.28rem;margin-top:1.6rem;}
+  p{margin:0 0 .85rem;}
+  ul{margin:0 0 .9rem;padding-left:1.2rem;}
+  li{margin-bottom:.45rem;}
+  code{
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+    font-size:1rem;
+    background:var(--soft);
+    border:1px solid var(--border);
+    border-radius:6px;
+    padding:.08em .35em;
+    overflow-wrap:anywhere;
+  }
+  .wrap{width:100%;max-width:46rem;margin:0 auto;padding:0 1.05rem;}
+  .skip{
+    position:absolute;left:-999px;top:0;
+    background:var(--panel);color:var(--brand);padding:.6rem 1rem;
+    border:1px solid var(--border);border-radius:0 0 12px 12px;z-index:5;
+  }
+  .skip:focus{left:.6rem;}
+  .site-header{background:var(--soft);border-bottom:1px solid var(--border);}
+  .site-header .wrap{
+    display:flex;align-items:center;flex-wrap:wrap;gap:.7rem;
+    padding-top:.85rem;padding-bottom:.85rem;
+  }
+  .brand{
+    display:flex;align-items:center;gap:.6rem;
+    text-decoration:none;color:var(--text);
+    font-weight:700;font-size:1.1rem;margin-right:auto;
+  }
+  .brand img{width:2.8rem;}
+  .legal-lang{display:flex;flex-wrap:wrap;gap:.35rem;}
+  .legal-lang a{
+    display:inline-flex;align-items:center;justify-content:center;
+    min-width:44px;min-height:44px;padding:.35rem .6rem;
+    text-decoration:none;font-weight:700;
+  }
+  .legal-lang a[aria-current="page"]{background:var(--panel);border:1px solid var(--border);border-radius:8px;}
+  .crumbs{padding:1rem 0 0;}
+  .crumbs a{
+    display:inline-block;text-decoration:none;font-weight:600;font-size:1rem;
+    color:var(--green);background:var(--panel);
+    border:1px solid var(--border);border-radius:999px;padding:.4rem .8rem;
+  }
+  .crumbs a:hover{background:var(--panel);border-color:var(--green);}
+  .panel{
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:24px;
+    padding:1.3rem 1.15rem 1.6rem;
+    margin:1rem 0 1.5rem;
+  }
+  .updated{color:var(--muted);font-size:1rem;}
+  .intro{font-size:1.05rem;}
+  .section{border-top:1px solid var(--border);margin-top:1.7rem;padding-top:.2rem;}
+  .section:first-of-type{border-top:0;margin-top:0;}
+  .site-footer{
+    border-top:1px solid var(--border);
+    background:var(--soft);
+    padding:1.3rem 0 1.6rem;
+    font-size:1rem;color:var(--muted);
+  }
+  .footer-links{list-style:none;display:flex;flex-wrap:wrap;gap:.4rem 1rem;padding:0;margin:0 0 .8rem;}
+  .footer-links a{color:var(--green);text-decoration:none;font-weight:600;}
+  .footer-links a:hover{text-decoration:underline;}
+  .site-footer p{margin:0 0 .35rem;}
+  @media (min-width:640px){
+    html{font-size:18px;}
+    .panel{padding:1.7rem 1.6rem 2rem;}
+    h1{font-size:2.15rem;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition-duration:.001ms !important;animation-duration:.001ms !important;animation-iteration-count:1 !important;scroll-behavior:auto !important;}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../">
+      <img src="../../../assets/brand/sign-cutout.png" alt="Hardy Here sign logo" width="45" height="45">
+      <span>Hardy Here</span>
+    </a>
+    <nav class="legal-lang" aria-label="Idioma">
+      <a href="../index.html" hreflang="en" lang="en">EN</a>
+      <a href="index.html" hreflang="es" lang="es" aria-current="page">ES</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <div class="wrap">
+    <p class="crumbs"><a href="../../">&larr; Aplicación Android</a></p>
+    <div class="panel">
+      <article data-legal="privacy" data-legal-lang="es">
+          <h1>Política de privacidad — Hardy Here</h1>
+          <p class="updated"><em>Última actualización: 30 de diciembre de 2026</em></p>
+          <p class="intro">Hardy Here es una pequeña app de consulta para jardineros nuevos en EE. UU. Esta política dice qué guardamos sobre ti y cómo puedes borrarlo. Está escrita en lenguaje sencillo.</p>
+        <section class="section" aria-labelledby="section-1">
+          <h2 id="section-1">Qué se queda en tu dispositivo</h2>
+          <ul>
+            <li>Tu código postal, el lugar elegido, tus favoritos y tu lista de plantas se guardan solo en tu dispositivo. Dentro de Telegram, los borradores también se copian al almacenamiento en la nube de Telegram para que sobrevivan a un dispositivo nuevo.</li>
+            <li>Tu idioma y tu tema se guardan en tu dispositivo.</li>
+            <li>Si inicias sesión, el nombre de tu cuenta y los datos de inicio de sesión se guardan solo en tu dispositivo (ver "Inicio de sesión" más abajo).</li>
+          </ul>
+          <p>Nada de esto llega a nosotros desde tu dispositivo.</p>
+        </section>
+        <section class="section" aria-labelledby="section-2">
+          <h2 id="section-2">Inicio de sesión (app web y app Android)</h2>
+          <p>Iniciar sesión es opcional. Puedes iniciar sesión con Telegram o con Google.</p>
+          <ul>
+            <li>Con Google, Google comparte tu perfil básico: nombre, correo electrónico y foto de perfil. Lo usamos solo para mostrar tu cuenta en la app.</li>
+            <li>Con Telegram, Telegram comparte tu perfil básico: nombre y nombre de usuario. Lo usamos solo para mostrar tu cuenta en la app.</li>
+            <li>Tus datos de inicio de sesión y el nombre de tu cuenta se guardan solo en tu dispositivo. No se envían a nuestro servidor, porque Hardy Here no tiene un servidor de cuentas.</li>
+            <li>Los códigos de inicio de sesión se verifican en tu dispositivo. Los códigos de Telegram caducan a los 15 minutos.</li>
+            <li>Si cierras sesión, la cuenta guardada se elimina de tu dispositivo.</li>
+          </ul>
+        </section>
+        <section class="section" aria-labelledby="section-3">
+          <h2 id="section-3">Qué guarda el bot</h2>
+          <p>El bot guarda solo lo necesario para la función de comunidad:</p>
+          <ul>
+            <li>tu id de usuario de Telegram — para saber de quién es el informe y enviarte la decisión;</li>
+            <li>los informes de plantas que envías (nombre, código postal, lugar, nota);</li>
+            <li>tus lugares y registros de pagos (Telegram Stars);</li>
+            <li>logros e insignias, como Pioneer.</li>
+          </ul>
+          <p>El almacenamiento del bot está cifrado en el disco. La clave se guarda por separado y nunca se comparte.</p>
+          <p>El bot guarda el código postal de tu lugar para los recordatorios y lo elimina cuando envías /forget.</p>
+        </section>
+        <section class="section" aria-labelledby="section-4">
+          <h2 id="section-4">Qué no recopilamos</h2>
+          <ul>
+            <li>sin código publicitario, sin rastreadores;</li>
+            <li>no pedimos número de teléfono en ninguna parte; la dirección de correo electrónico se recibe solo si eliges iniciar sesión con Google, y se queda en tu dispositivo;</li>
+            <li>nunca guardamos la ubicación exacta: la app convierte un toque en «Usar mi ubicación» en el código postal más cercano y guarda solo eso;</li>
+            <li>no vendemos datos ni los compartimos con terceros.</li>
+          </ul>
+        </section>
+        <section class="section" aria-labelledby="section-5">
+          <h2 id="section-5">Adónde van los informes</h2>
+          <p>Un informe que envías es revisado por un moderador. Si se aprueba, aparece en el bloque «De jardineros» con la nota «de un jardinero, no probado oficialmente». Por defecto apareces como «Jardinero · Condado, Estado». Tu nombre aparece solo si marcas «Mostrar mi nombre». Tu id o tu nombre de usuario de Telegram nunca se muestra a nadie.</p>
+        </section>
+        <section class="section" aria-labelledby="section-6">
+          <h2 id="section-6">Borrar tus datos</h2>
+          <ul>
+            <li>En la app puedes borrar cualquier planta de tu lista.</li>
+            <li>Envía <code>/forget</code> al bot para borrar todo lo que el bot guarda sobre ti: informes, lugares, historial de pagos. Se hace con un toque y confirmación.</li>
+            <li>Para preguntas sobre pagos usa <code>/paysupport</code>: responderá una persona.</li>
+          </ul>
+        </section>
+        <section class="section" aria-labelledby="section-7">
+          <h2 id="section-7">Edad</h2>
+          <p>Hardy Here es para personas de 13 años o más.</p>
+        </section>
+        <section class="section" aria-labelledby="section-8">
+          <h2 id="section-8">Pagos</h2>
+          <p>Los artículos digitales se venden solo por Telegram Stars. Telegram procesa los pagos con Stars; nunca vemos datos de tarjetas. Los reembolsos los gestiona el dueño del proyecto si se piden.</p>
+        </section>
+        <section class="section" aria-labelledby="section-9">
+          <h2 id="section-9">Contacto</h2>
+          <p>Cualquier pregunta sobre privacidad o datos: escribe al bot @HardyHere_bot y el dueño del proyecto responderá.</p>
+        </section>
+      </article>
+    </div>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <ul class="footer-links">
+      <li><a href="../../">Aplicación Android</a></li>
+      <li><a href="../../../">Sitio web</a></li>
+      <li><a href="index.html">Política de privacidad</a></li>
+      <li><a href="../../terms/es/index.html">Términos de uso</a></li>
+      <li><a href="https://t.me/HardyHere_bot">HardyHere_bot</a></li>
+    </ul>
+    <p>&copy; 2026 Hardy Here. Todos los derechos reservados.</p>
+    <p>Hardy Here es operado y gestionado por Igor.</p>
+  </div>
+</footer>
+</body>
+</html>
